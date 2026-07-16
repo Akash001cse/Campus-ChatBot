@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Adhi College</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    🎓 Adhi College Chatbot
+                </div>
+                <div class="navbar-user">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-role" id="userDetails">Student</div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div id="alert-container"></div>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>💬 Chat with Smart Assistant</h3>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; opacity: 0.9;">
+                        Ask about timetable, day order, notes, or holidays
+                    </p>
+                </div>
+                
+                <div id="notifications-area" class="notifications-area" style="display: none;">
+                    <!-- Notifications will be shown here -->
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            👋 Hello! I'm your smart assistant. How can I help you today?<br><br>
+                            You can ask me:<br>
+                            • What's today's timetable?<br>
+                            • Which day order is it?<br>
+                            • DBMS notes<br>
+                            • Is tomorrow a holiday?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <form class="chat-input-form" id="chatForm">
+                        <input 
+                            type="text" 
+                            class="chat-input" 
+                            id="messageInput" 
+                            placeholder="Type your message..." 
+                            required
+                        >
+                        <button type="submit" class="btn-send">Send</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <button class="btn btn-primary" onclick="showNotesModal()">📚 Download Notes</button>
+                <button class="btn btn-success" onclick="showTimetableModal()">📅 View Timetable</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notes Modal -->
+    <div id="notesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📚 Study Notes</h3>
+                <button class="close-modal" onclick="closeModal('notesModal')">&times;</button>
+            </div>
+            <div id="notesContent">
+                <div style="text-align: center; padding: 2rem;">
+                    <div class="spinner"></div>
+                    <p>Loading notes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Timetable Modal -->
+    <div id="timetableModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📅 Timetable</h3>
+                <button class="close-modal" onclick="closeModal('timetableModal')">&times;</button>
+            </div>
+            <div id="timetableContent">
+                <div style="text-align: center; padding: 2rem;">
+                    <div class="spinner"></div>
+                    <p>Loading timetable...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/student-dashboard.js"></script>
+</body>
+</html>
